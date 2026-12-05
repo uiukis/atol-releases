@@ -1,0 +1,187 @@
+/* O palco ocupa a janela; só o cenário (1600x900) é escalado. */
+.stage .sprite { pointer-events: auto }
+.stage { position: absolute; inset: 0; overflow: clip; color: #fff4ea; background: linear-gradient(#100c26 0%, #2b1a45 50%, #6a3552 76%, #1a1024 100%); font: 15px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+.stage * { box-sizing: border-box }
+.stage [hidden] { display: none !important }
+.stage button { font: inherit; color: inherit; cursor: pointer }
+.stage button:focus-visible { outline: 2px solid #ffb27a; outline-offset: 3px }
+.scene { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 50% 50%; translate: 0 0 }
+.stage svg { position: absolute; inset: 0; width: 1600px; height: 900px }
+.stage svg text { font-family: -apple-system, system-ui, sans-serif }
+.rooms { display: none; touch-action: none; user-select: none }
+.stage[data-view=room] { touch-action: none; cursor: ew-resize }
+.stage[data-view=room] :is(button, .drawer) { cursor: auto }
+.stage[data-view=room] button { cursor: pointer }
+.rooms .prop, .rooms .actor { cursor: grab }
+.rooms .prop.bot, [data-act=agent].over, [data-act=lift], [data-act=tile] { cursor: pointer }
+.rooms .prop:hover { filter: brightness(1.3) }
+.actor:hover { filter: brightness(1.18) }
+[data-act=lift]:hover { filter: brightness(1.4) }
+.over { pointer-events: auto }
+.tower { cursor: pointer }
+.tower:hover .sign rect { stroke-width: 4 }
+.tower[data-state=asking] .beacon { fill: #ff5f7a }
+.tower[data-state=asking] .sign rect { stroke: #ff5f7a; stroke-width: 4 }
+.tower[data-state=idle] .beacon { fill: #6b5f8a }
+.sky { position: absolute; inset: 0; opacity: 0; pointer-events: none }
+.sky.day { background: linear-gradient(#4f9ae6 0%, #9fd0f5 52%, #ffe9c9 78%, #6b5f86 100%) }
+.sky.dusk { background: linear-gradient(#3a2d6e 0%, #b8557a 44%, #ffab6b 66%, #3b2038 100%) }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 62%, #06030f80 100%) }
+.weather, .fx, .weather * { pointer-events: none }
+.streaks { position: absolute; inset: -30% 0; opacity: 0; pointer-events: none; background: repeating-linear-gradient(180deg, transparent 0 90px, #ffffff26 90px 94px, transparent 94px 210px) }
+.shaft-line { position: absolute; left: 797px; top: 70px; width: 6px; height: 760px; opacity: 0; border-radius: 3px; background: linear-gradient(transparent, #ffd36e, #ff8fa3, #86c8ff, transparent); box-shadow: 0 0 24px #ffb27a; pointer-events: none }
+.shelf { display: none; position: absolute; inset: 0; pointer-events: none }
+.tag-floor { position: absolute; display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 0 12px; width: 220px; padding: 10px 12px; text-align: left; background: #1c142ce6; border: 1px solid #ffffff22; border-radius: 16px; pointer-events: auto }
+.tag-floor.l { left: 220px }
+.tag-floor.r { left: 1160px }
+.tag-floor:hover { border-color: var(--c); box-shadow: 0 0 30px -6px var(--c) }
+.tag-floor b { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--c); color: #1a1024; font: 800 17px ui-monospace, monospace }
+.tag-floor span { font-size: 15px; font-weight: 750 }
+.tag-floor small { font-size: 12px; color: #bfaec4 }
+.title { position: absolute; left: 0; right: 0; top: 66px; text-align: center; pointer-events: none; opacity: 0 }
+.title small { display: block; color: #ffb27a; font: 700 14px ui-monospace, monospace; letter-spacing: .35em; text-transform: uppercase }
+.title strong { font-size: clamp(30px, 4vw, 58px); letter-spacing: -.045em; line-height: 1.05; text-shadow: 0 8px 40px #000 }
+.crumbs { position: absolute; left: 18px; right: 170px; top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; pointer-events: none }
+.crumbs button { pointer-events: auto; max-width: 320px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 7px 14px; background: #1c142ce6; border: 1px solid #ffffff22; border-radius: 999px; font-weight: 700 }
+.crumbs span { color: #fff4ea; text-shadow: 0 1px 6px #000 }
+.say { position: absolute; left: 18px; top: 62px; max-width: min(420px, calc(100% - 100px)); padding: 9px 14px; background: #ffb27a; color: #1a1024; border-radius: 4px 14px 14px 14px; font: 700 12.5px ui-monospace, monospace; pointer-events: none }
+.rail { position: absolute; right: 14px; top: 50%; translate: 0 -50%; display: none; flex-direction: column-reverse; gap: 6px; padding: 8px; background: #1c142cd9; border: 1px solid #ffffff1f; border-radius: 999px }
+.stage[data-view=room] .rail { display: flex }
+.rail button { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--c); background: transparent; color: var(--c) !important; font: 800 14px ui-monospace, monospace !important }
+.rail button[aria-current=true] { background: var(--c); color: #1a1024 !important; box-shadow: 0 0 22px -2px var(--c) }
+.rail button[data-busy]::after { content: ""; position: absolute; right: -2px; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #8ff0c4 }
+.pager { position: absolute; right: 18px; top: 14px; display: flex; align-items: center; gap: 8px; padding: 5px; background: #1c142ce6; border: 1px solid #ffffff1f; border-radius: 999px }
+.pager button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: #ffffff14; font-size: 18px !important }
+.dock { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: max-content; max-width: calc(100% - 16px); padding: 6px; background: #1c142ce6; border: 1px solid #ffffff1f; border-radius: 20px }
+.dock button { min-height: 40px; padding: 0 13px; background: transparent; border: 0; border-radius: 14px; white-space: nowrap; font-weight: 650 !important }
+.dock button:hover, .dock button[aria-pressed=true] { background: #ffffff18 }
+.stage:not([data-view=room]) .dock .inside { display: none }
+.drawer { position: absolute; right: 0; top: 0; bottom: 0; width: min(380px, 100%); display: none; flex-direction: column; gap: 12px; padding: 22px; overflow: auto; background: #1b1430f7; border-left: 1px solid #ffffff1c; box-shadow: -30px 0 70px -30px #000; z-index: 2 }
+.drawer[data-open] { display: flex }
+.drawer header { display: flex; justify-content: space-between; align-items: start; gap: 10px }
+.drawer h2 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -.03em; overflow-wrap: anywhere }
+.drawer small { color: #bfaec4 }
+.drawer header button { width: 38px; height: 38px; flex: none; background: transparent; border: 0; font-size: 22px }
+.drawer .fact { margin: 0; color: #cdbfd6; overflow-wrap: anywhere }
+.drawer a.pr { color: #ffb27a }
+.drawer .msg { flex: none; padding: 10px 13px; border: 1px solid #ffffff1c; border-radius: 15px; background: #ffffff0a; overflow-wrap: anywhere }
+.drawer .msg.working { border-color: #8ff0c4 }
+@media (max-width: 760px) {
+  .crumbs { right: 12px }
+  .crumbs button { max-width: 150px; font-size: 12px !important }
+  .crumbs span { display: none }
+  .pager { top: auto; bottom: 118px }
+  .dock button { min-height: 36px; padding: 0 8px; font-size: 12px !important }
+}
+.stage[data-time=day] .town .lamp-glow { display: none }
+.rooms .pet, .fx .pet { cursor: pointer }
+.fx .pet { pointer-events: auto }
+.pet:hover { filter: brightness(1.2) }
+.stage .tower:focus { outline: none }
+.stage .tower:focus-visible .sign rect { stroke: #fff4ea; stroke-width: 4 }
+.stage[data-view=room]:not([data-floor=roof]) .weather { display: none }
+.stage svg.town { overflow: visible }
+
+/* a chuva é um padrão que desliza: não repinta nada embaixo */
+#rainfall { position: fixed; inset: -200px 0 0 -60px; z-index: 4; display: none; pointer-events: none; will-change: transform; animation: rainfall .5s linear infinite;
+  background-image: linear-gradient(105deg, transparent 47%, rgb(200 222 255 / .55) 49%, transparent 51%), linear-gradient(105deg, transparent 47%, rgb(200 222 255 / .35) 49%, transparent 51%);
+  background-size: 60px 100px, 100px 200px; background-position: 0 0, 30px 40px }
+body[data-rain] #rainfall { display: block }
+body[data-indoor] #rainfall { display: none }
+body[data-rain] .stage .sky { filter: brightness(.66) saturate(.55) }
+@keyframes rainfall { to { transform: translate(-54px, 200px) } }
+@media (prefers-reduced-motion: reduce) { #rainfall { animation: none } }
+
+/* menu do botão direito e painel de configurações */
+.menu { position: fixed; z-index: 20; display: grid; min-width: 210px; max-width: min(320px, calc(100% - 16px)); max-height: calc(100% - 16px); overflow: auto; padding: 6px; background: #1b1430f7; color: #fff4ea; border: 1px solid #ffffff2b; border-radius: 14px; box-shadow: 0 18px 50px -12px #000; font: 14px/1.35 -apple-system, BlinkMacSystemFont, system-ui, sans-serif }
+.menu p { margin: 0; padding: 6px 10px 7px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #ffb27a; font: 800 12px ui-monospace, monospace }
+.menu button { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 34px; padding: 0 10px; text-align: left; background: transparent; color: inherit; border: 0; border-radius: 9px; font: inherit; font-weight: 600; cursor: pointer }
+.menu button:is(:hover, :focus-visible):not(:disabled) { background: #ffffff1c; outline: none }
+.menu button:disabled { opacity: .42; cursor: default }
+.menu small { color: #bfaec4; font: 600 11px ui-monospace, monospace }
+.menu hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid #ffffff1f }
+.prefs { width: min(440px, calc(100% - 24px)); max-height: min(640px, calc(100% - 24px)); padding: 0; background: #1b1430; color: #fff4ea; border: 1px solid #ffffff2b; border-radius: 18px; box-shadow: 0 30px 80px -20px #000; font: 14px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif }
+.prefs[open] { display: flex; flex-direction: column }
+.prefs::backdrop { background: #0a061499 }
+.prefs * { box-sizing: border-box }
+.prefs header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 8px 20px }
+.prefs h2 { margin: 0; font-size: 19px; letter-spacing: -.02em }
+.prefs header button { width: 36px; height: 36px; background: transparent; color: inherit; border: 0; font-size: 22px; cursor: pointer }
+.prefs .body { display: grid; gap: 12px; overflow: auto; padding: 4px 20px 20px }
+.prefs fieldset { display: grid; gap: 4px; margin: 0; padding: 6px 12px 10px; border: 1px solid #ffffff1c; border-radius: 12px }
+.prefs legend { padding: 0 6px; color: #ffb27a; font: 800 12px ui-monospace, monospace }
+.prefs label { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 32px; cursor: pointer }
+.prefs :is(select, input[type=text], button:not(header button)) { min-height: 32px; padding: 0 10px; background: #2a2142; color: inherit; border: 1px solid #ffffff2b; border-radius: 9px; font: inherit }
+.prefs select, .prefs input[type=text] { max-width: 58% }
+.prefs input[type=checkbox] { width: 18px; height: 18px; flex: none; accent-color: #ffb27a }
+.prefs input[type=range] { accent-color: #ffb27a }
+.prefs button { cursor: pointer }
+.prefs button:disabled { opacity: .45; cursor: default }
+.prefs p { margin: 0; color: #bfaec4; font-size: 12.5px }
+body[data-no-names] .over .tag, body[data-no-names] .pet-name { display: none }
+body[data-no-legend] #legend { display: none }
+
+/* ícones em pixel art nos botões e nos menus */
+.ico { flex: none; vertical-align: -3px }
+/* os cenários ocupam 1600x900; o ícone não é um cenário */
+.stage svg.ico { position: static; width: 16px; height: 16px; inset: auto }
+.stage .dock button, .menu button span, body > footer button, #asking { display: inline-flex; align-items: center; justify-content: center; gap: 7px }
+.menu button span { justify-content: flex-start }
+#asking[hidden], .stage .dock button[hidden] { display: none }
+.stage:not([data-view=room]) .dock .inside { display: none }
+.stage:not([data-view=room]) .dock .inside-building[hidden] { display: none }
+
+/* onde o bichinho está agora */
+.rail button[data-pet]::before { content: ""; position: absolute; left: -3px; bottom: -2px; width: 10px; height: 10px; border-radius: 3px; background: #ff6f91; border: 2px solid #1c1426 }
+/* conexões com cada ferramenta */
+.prefs.connections { width: min(560px, calc(100% - 24px)) }
+.connections .check { display: flex; gap: 10px; align-items: start; padding: 5px 0 }
+.connections .check > div { display: grid; gap: 2px; min-width: 0 }
+.connections .check span { color: #cdbfd6; font-size: 13px }
+.connections .check.missing strong { color: #ffd36e }
+.connections code { display: block; margin: 4px 0; padding: 7px 9px; overflow-wrap: anywhere; background: #0f0a1c; border: 1px solid #ffffff1f; border-radius: 8px; font: 12px ui-monospace, monospace; user-select: all }
+.connections .check button { justify-self: start }
+.connections .tool.claude { border-color: #ffb27a66 }
+.connections .tool.codex { border-color: #8ff0c466 }
+.connections .tool.cursor { border-color: #86c8ff66 }
+
+/* ---------- o fliperama (jogo.js) ---------- */
+dialog#jogo { color: #fff4ea; background: #1b1430; border: 1px solid #ffffff2b; border-radius: 22px; box-shadow: 0 30px 80px -20px #000; font: 14px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif }
+dialog#jogo::backdrop { background: #0a061499 }
+#jogo * { box-sizing: border-box }
+#jogo h1, #jogo p { margin: 0 }
+#jogo button { cursor: pointer; font-family: inherit }
+dialog#jogo { width: fit-content; max-width: calc(100% - 20px); max-height: calc(100% - 20px); padding: 16px; overflow: auto }
+dialog#jogo[open] { display: grid; grid-template-columns: auto 230px; gap: 18px }
+#jogo .maquina { padding: 10px; background: #5b3f86; border: 3px solid #15102a; border-radius: 18px }
+#jogo .letreiro { margin: 0 0 8px; padding: 5px; text-align: center; background: #ffd36e; border: 3px solid #15102a; border-radius: 8px; color: #15102a; font: 900 17px ui-monospace, monospace; letter-spacing: .18em }
+#jogo .vidro { position: relative; width: min(450px, calc((100vh - 150px) * .75), calc(100vw - 80px)); aspect-ratio: 3 / 4; overflow: hidden; background: #101527; border: 4px solid #ff8fa3; border-radius: 10px; user-select: none; -webkit-user-select: none }
+#jogo canvas#jogo-tela { display: block; width: 100%; height: 100%; image-rendering: pixelated; touch-action: none; outline: none }
+#jogo .hud { position: absolute; inset: auto 10px 3px; display: flex; align-items: center; gap: 12px; font: 800 12px ui-monospace, monospace; color: #bfaec4; pointer-events: none }
+#jogo .hud b { color: #ffd36e; font-size: 15px }
+#jogo-vidas { display: flex; gap: 4px; margin-left: auto }
+#jogo-vidas canvas { width: 14px; height: 12px; image-rendering: pixelated }
+#jogo-combo { position: absolute; top: 22px; right: 10px; font: 900 13px ui-monospace, monospace; color: #8ff0c4; pointer-events: none }
+#jogo-aviso { position: absolute; inset: 34% 14px auto; display: grid; gap: 6px; text-align: center; pointer-events: none; text-shadow: 0 3px 0 #15102a }
+#jogo-aviso[hidden], #jogo-comecar[hidden] { display: none }
+#jogo-aviso strong { font: 900 26px ui-monospace, monospace; color: #8ff0c4 }
+#jogo-aviso small { font-size: 13px; color: #fff4ea }
+#jogo-comecar { position: absolute; left: 50%; top: 62%; translate: -50% 0; padding: 12px 24px; white-space: nowrap; background: #8ff0c4; border: 3px solid #15102a; border-radius: 999px; color: #15102a; font-weight: 800; font-size: 15px }
+#jogo section { display: flex; flex-direction: column; min-width: 0 }
+#jogo section h1 { font-size: 17px; margin-bottom: 10px }
+#jogo-vazio[hidden] { display: none }
+#jogo-placar { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: posto; display: grid; gap: 6px }
+#jogo-placar li { counter-increment: posto; display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; padding: 7px 11px; background: #ffffff0d; border: 1px solid #ffffff1a; border-radius: 12px; font-size: 13px }
+#jogo-placar li::before { content: counter(posto); font: 800 12px ui-monospace, monospace; color: #bfaec4 }
+#jogo-placar li:first-child::before { color: #ffd36e }
+#jogo-placar li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#jogo-placar li b { font-family: ui-monospace, monospace; color: #ffd36e }
+#jogo-placar li.eu { border-color: #8ff0c4; background: #8ff0c41a }
+#jogo section form { margin-top: auto; display: grid }
+#jogo section form button { padding: 10px; background: #ffffff10; border: 1px solid #ffffff30; border-radius: 999px; color: #fff4ea; font-weight: 700 }
+@media (max-width: 700px) {
+  dialog#jogo { padding: 10px }
+  dialog#jogo[open] { grid-template-columns: 1fr; justify-items: center; gap: 12px }
+  #jogo .vidro { width: min(calc(100vw - 66px), calc((100vh - 190px) * .75)) }
+  #jogo section { width: 100% }
+}
