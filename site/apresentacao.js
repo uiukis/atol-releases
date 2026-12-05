@@ -260,27 +260,37 @@
   // percorre uma vez para cada trecho saber de onde parte, qualquer que seja o salto da rolagem
   journey.progress(1, true).progress(0, true);
   let touring = false;
-  // o prédio se monta enquanto a seção sobe, para ela nunca aparecer vazia; presa na tela, a rolagem sobe os andares
-  const BUILT = 1.6;
-  function follow() {
+  // a rolagem só escolhe a parada; a animação vai sozinha até ela e nunca fica no meio.
+  // Rolar de novo no caminho muda o destino sem travar: se ficou muito para trás, ela corre.
+  const { stops } = journey, top = stops.length - 1;
+  let aim = 0;
+  function follow(now, delta) {
     const span = section.offsetHeight - site.clientHeight, past = site.scrollTop - section.offsetTop;
-    const clamp = (value) => Math.max(0, Math.min(1, value));
-    const time = past < 0 ? clamp(1 + past / (site.clientHeight * .8)) * BUILT : BUILT + clamp(past / span) * (journey.duration() - BUILT);
-    const where = time / journey.duration();
-    const next = journey.progress() + (where - journey.progress()) * .12;
-    journey.progress(Math.abs(where - next) < .0004 ? where : next);
-    climb.live.paused(palco.flying(journey, journey.time()));
-    find(".s-title").style.opacity = Math.max(0, Math.min(1, 1 - (journey.time() - BUILT) / .9));
+    const where = Math.max(0, Math.min(1, past / span)) * top;
+    // uma folga na divisa, para um tremor da rolagem não ficar indo e voltando
+    if (Math.abs(where - aim) > .6) aim = Math.round(where);
+    const time = journey.time(), gap = stops[aim] - time;
+    if (gap) {
+      const speed = Math.min(4, 1.15 + Math.max(0, Math.abs(gap) - 2.6) * .8);
+      const step = (speed * Math.min(delta, 50)) / 1000;
+      journey.time(Math.abs(gap) <= step ? stops[aim] : time + Math.sign(gap) * step);
+    }
+    // no caminho entre duas paradas quem manda nos bonecos é o voo; parados, a vida volta
+    climb.live.paused(journey.time() !== stops[aim]);
+    find(".s-title").style.opacity = Math.max(0, Math.min(1, 1 - (journey.time() - stops[0]) / .9));
   }
   if (still) {
     section.classList.add("s-still");
-    journey.time(1.65);
-  } else whenSeen(section, (on) => {
-    if (on === touring) return;
-    touring = on;
-    climb.live.paused(!on);
-    if (on) gsap.ticker.add(follow); else gsap.ticker.remove(follow);
-  }, .001);
+    journey.time(stops[0]);
+  } else {
+    journey.time(stops[0]);
+    whenSeen(section, (on) => {
+      if (on === touring) return;
+      touring = on;
+      climb.live.paused(!on);
+      if (on) gsap.ticker.add(follow); else gsap.ticker.remove(follow);
+    }, .001);
+  }
   const bar = find(".s-progress"), header = find(".s-top"), burger = find(".s-burger"), menu = find("#s-menu");
   // no topo a barra é solta; rolando, vira uma cápsula flutuante
   const menuOpen = (open) => {

@@ -149,30 +149,32 @@ window.AtolPalco = (() => {
   }
 
   /* ---------- o passeio, andar por andar ---------- */
-  // uma timeline só, para a rolagem da página conduzir; "legendas" acompanha cada andar e
-  // "flights" diz os trechos em voo, quando a vida dos andares precisa parar
+  // uma timeline só, que a rolagem leva de parada em parada; "legendas" acompanha cada andar e
+  // "stops" diz os instantes em que ela pode descansar: o prédio, cada andar e o prédio de novo
   function passeio(building, captions) {
     const { floors, ui, aboard } = building, tl = line();
     for (const floor of floors) window.AtolVoo.clear(floor);
-    tl.flights = [];
     gsap().set(captions, { opacity: 0, x: -60 });
     tl.add(show.tower(ui, floors).paused(false), 0);
+    const stops = [1.65];
     let at = 1.7;
     floors.forEach((floor, i) => {
       const move = i ? show.fly(ui, floors, i - 1, i, aboard) : show.dive(ui, floors, 0, aboard);
-      const length = move.duration(), arrived = at + move.arrive, landed = at + length;
+      const length = move.duration();
       tl.add(move.paused(false), at);
-      tl.flights.push([at, landed]);
-      const caption = captions[i];
-      tl.fromTo(caption, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .35, ease: "back.out(1.8)", immediateRender: false }, arrived - .3)
-        .fromTo(floor.cam, { s: show.FULL.s }, { s: show.FULL.s * 1.07, duration: landed + .7 - arrived, ease: "none", immediateRender: false }, arrived + .3)
-        .to(floor.cam, { s: show.FULL.s, duration: .25 }, landed + 1.05)
-        .to(caption, { opacity: 0, x: 60, duration: .3, ease: "power2.in" }, landed + 1.1);
-      at = landed + 1.35;
+      at += move.arrive;
+      // a parada só vem depois que todo mundo se recompôs
+      const caption = captions[i], stop = Math.max(at + .5, at - move.arrive + length + .15);
+      tl.fromTo(caption, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .35, ease: "back.out(1.8)", immediateRender: false }, at - .3)
+        .fromTo(floor.cam, { s: show.FULL.s }, { s: show.FULL.s * 1.05, duration: .45, ease: "sine.out", immediateRender: false }, at + .03)
+        .to(floor.cam, { s: show.FULL.s, duration: .22 }, stop + .02)
+        .to(caption, { opacity: 0, x: 60, duration: .25, ease: "power2.in" }, stop + .02);
+      stops.push(stop);
+      at = stop + .28;
     });
-    const back = show.rise(ui, floors, floors.length - 1, aboard);
-    tl.flights.push([at, at + back.duration()]);
-    tl.add(back.paused(false), at).to({}, { duration: .8 });
+    tl.add(show.rise(ui, floors, floors.length - 1, aboard).paused(false), at).to({}, { duration: .1 });
+    stops.push(tl.duration());
+    tl.stops = stops;
     return tl;
   }
   const flying = (tl, time) => tl.flights.some(([from, to]) => time > from && time < to);
