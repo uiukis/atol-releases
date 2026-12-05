@@ -14,8 +14,12 @@
     <div class="s-stars" aria-hidden="true"></div>
     <div class="s-progress" aria-hidden="true"></div>
     <header class="s-top">
-      <img src="marca/atol-nome.svg" alt="Atol" width="95" height="34">
-      <nav><button type="button" data-go="passeio">Passeio</button><button type="button" data-go="experimente">Experimentar</button><button type="button" data-go="mundo">O mundo</button><button type="button" data-go="baixar" class="s-main">Baixar</button></nav>
+      <div class="s-nav">
+        <img src="marca/atol-nome.svg" alt="Atol" width="86" height="31">
+        <nav class="s-links" aria-label="Nesta página"><button type="button" data-go="passeio">Passeio</button><button type="button" data-go="experimente">Experimentar</button><button type="button" data-go="mundo">O mundo</button></nav>
+        <div class="s-side"><button type="button" data-go="baixar" class="s-enter">Baixar</button><button type="button" class="s-burger" aria-controls="s-menu" aria-expanded="false" aria-label="Abrir o menu"></button></div>
+      </div>
+      <nav id="s-menu" class="s-menu" aria-label="Menu" hidden><button type="button" data-go="passeio">Passeio</button><button type="button" data-go="experimente">Experimentar</button><button type="button" data-go="mundo">O mundo</button></nav>
     </header>
 
     <section class="s-hero">
@@ -277,8 +281,25 @@
     climb.live.paused(!on);
     if (on) gsap.ticker.add(follow); else gsap.ticker.remove(follow);
   }, .001);
-  const bar = find(".s-progress");
-  site.addEventListener("scroll", () => { bar.style.scale = `${site.scrollTop / (site.scrollHeight - site.clientHeight)} 1`; }, { passive: true });
+  const bar = find(".s-progress"), header = find(".s-top"), burger = find(".s-burger"), menu = find("#s-menu");
+  // no topo a barra é solta; rolando, vira uma cápsula flutuante
+  const menuOpen = (open) => {
+    menu.hidden = !open;
+    header.classList.toggle("s-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Fechar o menu" : "Abrir o menu");
+    burger.replaceChildren(icons.svg(open ? "close" : "menu", 20));
+  };
+  menuOpen(false);
+  burger.addEventListener("click", () => menuOpen(menu.hidden));
+  site.addEventListener("click", (event) => { if (!menu.hidden && (event.target.closest("#s-menu button") || !event.target.closest(".s-top"))) menuOpen(false); });
+  addEventListener("keydown", (event) => { if (event.key === "Escape" && !menu.hidden) { menuOpen(false); burger.focus(); } });
+  const moved = () => {
+    header.classList.toggle("s-float", site.scrollTop > 28);
+    bar.style.scale = `${site.scrollTop / (site.scrollHeight - site.clientHeight)} 1`;
+  };
+  site.addEventListener("scroll", moved, { passive: true });
+  moved();
 
   /* ---------- as cenas ---------- */
   for (const stage of all("[data-cena]")) {

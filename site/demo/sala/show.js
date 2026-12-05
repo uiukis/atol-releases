@@ -166,7 +166,8 @@ window.AtolShow = (() => {
     tl.to(ui.shelf.querySelectorAll(".tag-floor"), { opacity: 0, duration: .18 }, 0).set(ui.shelf, { display: "none" }, .2).to(ui.shaft, { opacity: 0, duration: .2 }, 0);
     built.forEach((room, i) => {
       if (i === index) tl.to(room.cam, { ...FULL, duration: .95, ease: "expo.inOut" }, 0);
-      else tl.to(room.cam, { x: slot(i).x + (slot(i).x < 800 ? -900 : 900), duration: .6, ease: "power3.in" }, Math.abs(i - index) * .03).to(room.frame, { opacity: 0, duration: .25 }, .4);
+      // y e s entram na conta mesmo parados: o voo entre andares mexe neles, e voltar a linha do tempo precisa devolvê-los à vaga
+      else tl.to(room.cam, { ...slot(i), x: slot(i).x + (slot(i).x < 800 ? -900 : 900), duration: .6, ease: "power3.in" }, Math.abs(i - index) * .03).to(room.frame, { opacity: 0, duration: .25 }, .4);
     });
     settle(tl, built[index], .95);
     return tl;

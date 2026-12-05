@@ -4,6 +4,7 @@
 // licenças estão em glifos-licencas.txt. Tigela, bola,
 // câmera riscada, chuva e entardecer são nossos (a biblioteca não tem os dois últimos).
 window.AtolGlyphs = {
+  menu: "M4 6h16v2H4V6zm0 5h16v2H4v-2zm16 5H4v2h16v-2z",
   alert: "M2 10h2v2H2zm0 4h2v-2H2zm20-4h-2v2h2zm0 4h-2v-2h2zM4 8h2v2H4zm0 8h2v-2H4zm16-8h-2v2h2zm0 8h-2v-2h2zM6 6h2v2H6zm0 12h2v-2H6zM18 6h-2v2h2zm0 12h-2v-2h2zM8 4h2v2H8zm0 16h2v-2H8zm8-16h-2v2h2zm0 16h-2v-2h2zM10 2h2v2h-2zm0 20h2v-2h-2zm4-20h-2v2h2zm0 20h-2v-2h2zm-3-5h2v-2h-2zm0-4h2V7h-2z",
   ball: "M8 2h2v2h-2ZM10 2h2v2h-2ZM12 2h2v2h-2ZM14 2h2v2h-2ZM4 4h2v2h-2ZM6 4h2v2h-2ZM14 4h2v2h-2ZM16 4h2v2h-2ZM18 4h2v2h-2ZM4 6h2v2h-2ZM12 6h2v2h-2ZM18 6h2v2h-2ZM2 8h2v2h-2ZM10 8h2v2h-2ZM20 8h2v2h-2ZM2 10h2v2h-2ZM10 10h2v2h-2ZM20 10h2v2h-2ZM2 12h2v2h-2ZM10 12h2v2h-2ZM20 12h2v2h-2ZM2 14h2v2h-2ZM12 14h2v2h-2ZM20 14h2v2h-2ZM4 16h2v2h-2ZM12 16h2v2h-2ZM18 16h2v2h-2ZM4 18h2v2h-2ZM6 18h2v2h-2ZM8 18h2v2h-2ZM14 18h2v2h-2ZM16 18h2v2h-2ZM18 18h2v2h-2ZM8 20h2v2h-2ZM10 20h2v2h-2ZM12 20h2v2h-2ZM14 20h2v2h-2Z",
   bowl: "M8 4h2v2h-2ZM14 4h2v2h-2ZM6 6h2v2h-2ZM12 6h2v2h-2ZM2 10h2v2h-2ZM4 10h2v2h-2ZM6 10h2v2h-2ZM8 10h2v2h-2ZM10 10h2v2h-2ZM12 10h2v2h-2ZM14 10h2v2h-2ZM16 10h2v2h-2ZM18 10h2v2h-2ZM20 10h2v2h-2ZM2 12h2v2h-2ZM20 12h2v2h-2ZM4 14h2v2h-2ZM18 14h2v2h-2ZM6 16h2v2h-2ZM16 16h2v2h-2ZM8 18h2v2h-2ZM10 18h2v2h-2ZM12 18h2v2h-2ZM14 18h2v2h-2Z",
