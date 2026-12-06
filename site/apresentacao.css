@@ -167,6 +167,19 @@ button > .glow { display: none }
 .v-cmd { display: flex; gap: 8px; width: 100%; padding: 6px 6px 6px 16px; border-radius: 999px; background: #0d0919d9; border: 1px solid #ffffff1c; font: 700 12px ui-monospace, monospace; color: var(--mint); align-items: center }
 .v-cmd code { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .v-cmd button { padding: 8px 14px; border-radius: 999px; border: 1px solid #ffffff2e; background: #ffffff10; color: var(--ink); font: 700 12px -apple-system, system-ui, sans-serif; cursor: pointer }
+/* o vizinho: o outro produto do mesmo time, num cartão antes do rodapé */
+.v-next { padding: 40px clamp(20px, 5vw, 72px) 72px }
+.v-next-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "tag tag tag" "logo text go"; align-items: center; gap: 14px 36px; max-width: 1080px; margin: 0 auto; padding: 30px 36px 38px; overflow: hidden; border-radius: 28px; color: var(--ink); text-decoration: none;
+  background: var(--lg-sheen, none), linear-gradient(120deg, color-mix(in srgb, var(--c) 20%, #1c142c), #1c142cf2 55%); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 40px 90px -50px var(--c); transition: translate .35s var(--ease), box-shadow .35s var(--ease) }
+.v-next-card:hover { translate: 0 -4px; box-shadow: 0 50px 100px -45px var(--c) }
+.v-next-tag { grid-area: tag; color: var(--c); font: 800 12px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase }
+.v-next-card img { grid-area: logo; height: 46px; width: auto; image-rendering: pixelated }
+.v-next-card p { grid-area: text; max-width: 52ch; color: var(--soft); font-size: 16px; line-height: 1.5 }
+.v-next-go { grid-area: go; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; background: var(--c); color: #1a1024; font-weight: 800; white-space: nowrap }
+.v-next-stripe { position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 6px }
+.v-next-stripe i { flex: 1 }
+@media (max-width: 760px) { .v-next-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tag" "logo" "text" "go"; justify-items: start; padding: 26px 22px 32px } }
+
 /* o rodapé: a faixa com as cores dos andares, a marca, os caminhos e os créditos */
 .v-foot { position: relative; inset: auto; display: block; padding: 0 clamp(20px, 5vw, 72px) 36px; color: var(--mute); font-size: 14px; background: linear-gradient(transparent, #0b0716 40%) }
 .v-foot-stripe { display: flex; height: 8px; margin: 0 calc(-1 * clamp(20px, 5vw, 72px)) }

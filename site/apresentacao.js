@@ -113,6 +113,16 @@ window.Apresentacao = () => {
         ${M.fim.comando ? `<small>${M.fim.nota}</small><div class="v-cmd"><code>${M.fim.comando}</code><button type="button" id="v-copy">Copiar</button></div>` : ""}
       </div>
     </section>
+    ${M.vizinho ? `
+    <section class="v-next" aria-label="Do mesmo time">
+      <a class="v-next-card" href="${M.vizinho.href}" target="_blank" rel="noopener" style="--c:${M.vizinho.cor}">
+        <span class="v-next-tag">Do mesmo time</span>
+        <img src="${M.vizinho.logo}" alt="${M.vizinho.nome}" width="150" height="54">
+        <p>${M.vizinho.texto}</p>
+        <span class="v-next-go">${M.vizinho.botao}</span>
+        <span class="v-next-stripe" aria-hidden="true">${M.vizinho.cores.map((c) => `<i style="background:${c}"></i>`).join("")}</span>
+      </a>
+    </section>` : ""}
     <footer class="v-foot">
       <div class="v-foot-stripe" aria-hidden="true">${FLOORS.map(([, , , color]) => `<i style="--c:${color}"></i>`).join("")}</div>
       <div class="v-foot-top">
@@ -138,6 +148,7 @@ window.Apresentacao = () => {
   // "part" é quanto do elemento precisa aparecer
   const whenSeen = (node, change, part = .15) => new IntersectionObserver(([entry]) => change(entry.isIntersecting && entry.intersectionRatio >= part * .9), { root: site, threshold: [0, part] }).observe(node);
   for (const link of all('a[href^="#"]')) link.addEventListener("click", (e) => { e.preventDefault(); const to = link.getAttribute("href").length > 1 && find(link.getAttribute("href")); if (to) go(to.offsetTop); });
+  find(".v-next-go")?.append(icons.svg("external", 18));
   for (const li of all(".v-bento li")) {
     li.prepend(icons.svg(li.dataset.icon, li.classList.contains("big") ? 64 : 34));
     li.addEventListener("pointermove", (e) => { const r = li.getBoundingClientRect(); li.style.setProperty("--mx", `${e.clientX - r.left}px`); li.style.setProperty("--my", `${e.clientY - r.top}px`); });
@@ -317,6 +328,7 @@ window.Apresentacao = () => {
   if (!still) {
     reveal([find(".v-try-head h2"), find(".v-try-head p"), find(".s-play"), find(".v-world-head h2"), find(".v-world-head p"), find(".v-facts h2"), ...all(".v-bento li")].filter(Boolean), { y: 60 });
     reveal([...find(".v-end-copy").children], { x: -40 });
+    if (find(".v-next-card")) reveal([find(".v-next-card")], { y: 60, scale: .96 });
   }
 
   /* ---------- 7. o terraço ---------- */

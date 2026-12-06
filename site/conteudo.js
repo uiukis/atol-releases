@@ -48,6 +48,15 @@ window.PAGINA = {
     nota: "Beta sem notarização da Apple: arraste para Aplicativos e, só na primeira vez, rode no Terminal",
     comando: "xattr -dr com.apple.quarantine /Applications/Atol.app",
   },
+  vizinho: {
+    nome: "Turno",
+    logo: "marca/turno-nome.svg",
+    href: "https://app.meuturno.workers.dev",
+    cor: "#8ff0c4",
+    cores: ["#ffb27a", "#86c8ff", "#ff8fa3", "#b7a6ff", "#ffd36e"],
+    texto: "O escritório do time, vivo no navegador. Cada pessoa é um boneco: anda pelo prédio, senta na mesa e conversa com quem está perto. Sem instalar nada.",
+    botao: "Conhecer o Turno",
+  },
   rodape: {
     slogan: "O mundo dos seus agentes de código, em pixel art, no seu computador.",
     acao: "Baixar para macOS",
